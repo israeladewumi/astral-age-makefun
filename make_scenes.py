@@ -153,9 +153,9 @@ def scene5():
                      glow_spots=[(810, 950, 850, (255, 170, 90), 0.65),
                                  (300, 400, 500, (255, 120, 160), 0.45)]).convert("RGBA")
     glow, rot = fresh(), fresh()
-    props.chrome_pyramid(img, 810, 1010, 545, 670)
+    props.chrome_pyramid(img, 810, 1130, 545, 670)
     gd = ImageDraw.Draw(glow, "RGBA")
-    gd.ellipse([810 - 135, 340 - 135, 810 + 135, 340 + 135], fill=(255, 205, 92, 165))
+    gd.ellipse([810 - 135, 460 - 135, 810 + 135, 460 + 135], fill=(255, 205, 92, 165))
     props.chrome_ring(img, 295, 1520, 165, 34, reflect=(255, 150, 84))
     props.chrome_ring(img, 1335, 1620, 205, 40, reflect=(255, 150, 84))
     props.crystal(img, glow, 195, 2680, 700, 110, tint=(255, 190, 120), lean=0.05)
@@ -165,7 +165,7 @@ def scene5():
     d.polygon([(420, 2330), (1200, 2330), (1085, 2405), (535, 2405)], fill=(96, 70, 160, 255))
     d.line([(420, 2330), (1200, 2330)], fill=(255, 196, 86, 255), width=8)
     # beam from the traveller's raised orb up to the pyramid apex
-    d.polygon([(1120, 1420), (1160, 1400), (845, 360), (795, 360)],
+    d.polygon([(1120, 1420), (1160, 1400), (845, 480), (795, 480)],
               fill=(120, 240, 255, 70))
     props.sigil(img, glow, None, 810, 2360, 335, colour=(255, 205, 110),
                 squash=0.22, rings=2, ticks=22, rune_seed=55)
@@ -183,11 +183,11 @@ def scene6():
                                  (810, 1500, 380, (255, 230, 160), 0.7)]).convert("RGBA")
     glow, rot = fresh(), fresh()
     sky.planet(img, 255, 295, 115)
-    props.star_gate(img, glow, 810, 2380, 435, 1520, open_frac=0.55)
+    props.star_gate(img, glow, 810, 2380, 470, 1600, open_frac=0.72)
     props.crystal(img, glow, 145, 2620, 1100, 140, tint=(120, 200, 255), lean=0.05)
     props.crystal(img, glow, 1475, 2620, 1000, 130, tint=(170, 160, 255), lean=-0.05)
     props.ground(img, 2380, glow_colour=(255, 230, 170))
-    paste_traveller(img, glow, "walking", 810, 2700, 1560, back=True, stars_lit=6,
+    paste_traveller(img, glow, "walking", 810, 2740, 1380, back=True, stars_lit=6,
                     comp_at=(1085, 1430), comp_scale=0.9)
     sky.foreground_particles(img, seed=26, count=36)
     captions.chapter_caption(img, "VI", "THE APPROACH", 6)
@@ -222,7 +222,7 @@ def scene8():
     glow, rot = fresh(), fresh()
     sky.aurora_ribbons(img, seed=12, bands=3)
     sky.planet(img, 1355, 330, 165)
-    props.star_gate(img, glow, 810, 2420, 505, 1680, open_frac=1.0)
+    props.star_gate(img, glow, 810, 2420, 545, 1720, open_frac=1.0)
     props.chrome_ring(img, 275, 1320, 175, 36, reflect=(90, 255, 190))
     props.chrome_ring(img, 1355, 1470, 195, 40, reflect=(90, 255, 190))
     props.crystal(img, glow, 135, 2660, 900, 120, tint=(120, 240, 230), lean=0.05)
@@ -230,7 +230,7 @@ def scene8():
     props.ground(img, 2420, glow_colour=(255, 240, 190))
     props.sigil(img, glow, None, 810, 2620, 560, colour=(255, 220, 140),
                 squash=0.3, rings=2, ticks=26, rune_seed=88)
-    paste_traveller(img, glow, "planted", 790, 2640, 1920, stars_lit=8,
+    paste_traveller(img, glow, "planted", 680, 2640, 1920, stars_lit=8,
                     smile=1.0, comp_at=(1210, 700), comp_scale=1.3)
     sky.foreground_particles(img, seed=28, count=42)
     captions.finale_card(img)

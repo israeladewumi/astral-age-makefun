@@ -88,10 +88,7 @@ def chrome_pyramid(img, cx, cy, half_w, height):
         y = cy - height * (1 - k)
         hw = half_w * k
         d.line([(cx - hw, y), (cx + hw, y)], fill=(255, 255, 255, 120), width=4)
-    # apex beam + orb
-    d.polygon([(cx - 26, cy - height), (cx + 26, cy - height),
-               (cx + 90, cy - height - 420), (cx - 90, cy - height - 420)],
-              fill=(255, 220, 140, 60))
+    # apex orb with halo
     for rr, aa in ((76, 60), (48, 115), (28, 255)):
         d.ellipse([cx - rr, cy - height - rr, cx + rr, cy - height + rr],
                   fill=(255, 205, 92, aa))
@@ -265,10 +262,17 @@ def rising_rings(img, glow, cx, base_y, count=4):
     gd = ImageDraw.Draw(glow, "RGBA")
     for i in range(count):
         y = base_y - i * 210
-        rad = 430 - i * 55
-        a = 210 - i * 38
+        rad = 470 - i * 55
+        a = 235 - i * 34
         d.ellipse([cx - rad, y - rad * 0.20, cx + rad, y + rad * 0.20],
-                  outline=(140, 240, 255, a), width=9)
+                  outline=(140, 240, 255, a), width=12)
         gd.ellipse([cx - rad, y - rad * 0.20, cx + rad, y + rad * 0.20],
-                   outline=(140, 240, 255, a), width=14)
+                   outline=(140, 240, 255, a), width=20)
+    # vertical light motes rising inside the rings
+    r = rng(31)
+    for _ in range(26):
+        x = cx + (float(r.random()) * 2 - 1) * 380
+        y = base_y - float(r.random()) * 760
+        rr = 5 + float(r.random()) * 9
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(190, 245, 255, 190))
     return img, glow
